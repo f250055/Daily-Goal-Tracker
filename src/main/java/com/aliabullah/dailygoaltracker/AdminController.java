@@ -8,11 +8,14 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.List;
 
 @RestController
 @RequestMapping("/admin")
 public class AdminController {
+    private static final ZoneId PAKISTAN_ZONE = ZoneId.of("Asia/Karachi");
     private final EmailService emailService;
     private final TaskRepository taskRepository;
 
@@ -21,19 +24,24 @@ public class AdminController {
         this.taskRepository = taskRepository;
     }
     public void generateDailySummary() {
-        List<Task> tasks = taskRepository.findAll();
+        List<Task> tasks = taskRepository.findByTaskDate(LocalDate.now(PAKISTAN_ZONE));
         StringBuilder summary = new StringBuilder();
-        summary.append("The today progress list is : \n");
 
-        for (Task task : tasks) {
-            if (task.isCompleted()) {
-                summary.append(" ✅ ");
-            } else {
-                summary.append(" ❌ ");
+        if (tasks.isEmpty()) {
+            summary.append("No tasks for today.");
+        } else {
+            summary.append("The today progress list is : \n");
+            for (Task task : tasks) {
+                if (task.isCompleted()) {
+                    summary.append("✅ ");
+                } else {
+                    summary.append("❌ ");
+                }
+                summary.append(task.getDescription());
+                summary.append("\n");
             }
-            summary.append(task.getDescription());
-            summary.append("\n");
         }
+
         emailService.sendSummaryEmail(summary.toString());
     }
     @Value("${ADMIN_API_KEY}")
