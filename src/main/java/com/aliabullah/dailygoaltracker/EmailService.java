@@ -28,7 +28,7 @@ public class EmailService {
             helper.setText(htmlBody, true);
             mailSender.send(message);
         } catch (MessagingException e) {
-            e.printStackTrace();
+            throw new RuntimeException("Failed to send summary email: " + e.getMessage(), e);
         }
     }
 }

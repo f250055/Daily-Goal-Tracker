@@ -51,7 +51,8 @@ public class Achievement {
     public AchievementType getType() {
         return type;
     }
-    public int getThreshold() { return threshold; }
+    public int getThreshold() {
+        return threshold; }
     public boolean isUnlocked() {
         return unlocked;
     }
