@@ -29,7 +29,7 @@ public class TaskController {
     public ResponseEntity<Task> addTask(@RequestBody Task task) {
 
         LocalTime now = LocalTime.now(PAKISTAN_ZONE);
-        LocalTime cutoff = LocalTime.of(23, 0);
+        LocalTime cutoff = LocalTime.of(9, 0);
 
         if (now.isAfter(cutoff)) {
             return ResponseEntity.status(403).build();
