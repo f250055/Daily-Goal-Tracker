@@ -1,4 +1,4 @@
-package com.aliabullah.dailygoaltracker;
+package com.aliabullah.dailygoaltracker.model;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;

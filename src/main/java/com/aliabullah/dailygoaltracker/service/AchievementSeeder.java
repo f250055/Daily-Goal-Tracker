@@ -1,5 +1,8 @@
-package com.aliabullah.dailygoaltracker;
+package com.aliabullah.dailygoaltracker.service;
 
+import com.aliabullah.dailygoaltracker.model.Achievement;
+import com.aliabullah.dailygoaltracker.model.AchievementType;
+import com.aliabullah.dailygoaltracker.repos.AchievementRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 

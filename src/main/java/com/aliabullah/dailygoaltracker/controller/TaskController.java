@@ -1,5 +1,7 @@
-package com.aliabullah.dailygoaltracker;
+package com.aliabullah.dailygoaltracker.controller;
 
+import com.aliabullah.dailygoaltracker.model.Task;
+import com.aliabullah.dailygoaltracker.repos.TaskRepository;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

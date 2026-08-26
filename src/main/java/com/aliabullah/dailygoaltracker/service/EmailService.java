@@ -1,4 +1,4 @@
-package com.aliabullah.dailygoaltracker;
+package com.aliabullah.dailygoaltracker.service;
 
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;

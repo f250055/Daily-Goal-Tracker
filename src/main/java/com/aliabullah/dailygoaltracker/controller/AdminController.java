@@ -1,6 +1,9 @@
-package com.aliabullah.dailygoaltracker;
+package com.aliabullah.dailygoaltracker.controller;
 
 
+import com.aliabullah.dailygoaltracker.service.EmailService;
+import com.aliabullah.dailygoaltracker.model.Task;
+import com.aliabullah.dailygoaltracker.repos.TaskRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
